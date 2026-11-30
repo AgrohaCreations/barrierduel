@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5f3">
+  <meta name="description" content="Agorha Creations makes thoughtful digital experiences.">
+  <title>Agorha Creations — Good things are made with care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #e97870;
+      --red-dark: #c95750;
+      --pink: #fff0ed;
+      --pink-strong: #f9d8d3;
+      --cream: #fffaf7;
+      --ink: #302927;
+      --muted: #756b68;
+      --line: #f0deda;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Nunito Sans", "Trebuchet MS", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      background: var(--red);
+      color: white;
+      text-align: center;
+      padding: 8px 15px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    header {
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 2;
+    }
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 1000;
+      letter-spacing: -.055em;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--red);
+      color: white;
+      font-size: 23px;
+      font-weight: 1000;
+      transform: rotate(-4deg);
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      color: #514542;
+    }
+    .nav-links a:hover { color: var(--red-dark); }
+    .nav-links .nav-cta {
+      padding: 12px 18px;
+      background: var(--red);
+      color: white;
+      border-radius: 8px;
+    }
+    .nav-links .nav-cta:hover { background: var(--red-dark); color: white; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--pink);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner {
+      min-height: 510px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 35px;
+      padding-top: 54px;
+      padding-bottom: 54px;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .mini-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red-dark);
+      font-size: 12px;
+      font-weight: 1000;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .mini-label:before {
+      content: "";
+      display: block;
+      width: 24px;
+      height: 3px;
+      border-radius: 5px;
+      background: var(--red);
+    }
+    h1 {
+      margin: 17px 0 18px;
+      max-width: 620px;
+      font-size: clamp(48px, 6.2vw, 78px);
+      line-height: .99;
+      letter-spacing: -.075em;
+      font-weight: 1000;
+    }
+    h1 .accent { color: var(--red-dark); }
+    .hero-copy p {
+      max-width: 490px;
+      margin: 0 0 27px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+      font-weight: 600;
+    }
+    .primary-btn {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 0 22px;
+      border-radius: 9px;
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 1000;
+      box-shadow: 0 5px 0 #d7655d;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .primary-btn:hover {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 #d7655d;
+      background: var(--red-dark);
+    }
+    .hero-art {
+      min-height: 350px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .blob {
+      width: min(390px, 90%);
+      aspect-ratio: 1;
+      border-radius: 44% 56% 56% 44% / 48% 42% 58% 52%;
+      background: var(--pink-strong);
+      position: absolute;
+      transform: rotate(-7deg);
+    }
+    .orbit {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border: 2px dashed rgba(201,87,80,.3);
+      border-radius: 50%;
+      transform: rotate(18deg);
+    }
+    .sun {
+      position: absolute;
+      top: 20px;
+      right: 18px;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #f4b45e;
+      box-shadow: 0 0 0 12px rgba(244,180,94,.16);
+    }
+    .app-tile {
+      z-index: 1;
+      width: 220px;
+      min-height: 245px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: white;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 9px 10px 0 var(--red);
+      transform: rotate(5deg);
+    }
+    .tile-top { display: flex; justify-content: space-between; align-items: center; }
+    .tile-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--red);
+      color: white;
+      font-size: 25px;
+      font-weight: 1000;
+    }
+    .spark { color: #e9a34c; font-size: 29px; }
+    .tile-name { font-size: 26px; font-weight: 1000; line-height: 1; letter-spacing: -.06em; }
+    .tile-caption { margin-top: 8px; color: var(--muted); font-size: 12px; font-weight: 800; }
+    .dots { display: flex; gap: 6px; margin-top: 19px; }
+    .dots i { display: block; width: 24px; height: 6px; border-radius: 8px; background: var(--pink-strong); }
+    .dots i:first-child { background: var(--red); }
+    .section { padding: 76px 0 82px; }
+    .section-head { text-align: center; margin: 0 auto 34px; }
+    .section-head .eyebrow {
+      color: var(--red-dark);
+      font-size: 11px;
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+    .section-head h2 {
+      margin: 9px 0 0;
+      font-size: clamp(32px, 4vw, 43px);
+      line-height: 1.1;
+      letter-spacing: -.06em;
+      font-weight: 1000;
+    }
+    .app-panel {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      align-items: center;
+      gap: 22px;
+      border: 2px solid var(--ink);
+      border-radius: 15px;
+      background: white;
+      box-shadow: 7px 7px 0 var(--pink-strong);
+    }
+    .app-icon {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 19px;
+      background: var(--red);
+      color: white;
+      font-size: 38px;
+      font-weight: 1000;
+    }
+    .app-info h3 { margin: 0 0 6px; font-size: 20px; font-weight: 1000; letter-spacing: -.04em; }
+    .app-info p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; font-weight: 600; }
+    .app-panel .primary-btn { box-shadow: 0 4px 0 #d7655d; white-space: nowrap; }
+    .hello-band {
+      background: var(--pink);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 44px 0;
+    }
+    .hello-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+    }
+    .hello-inner h2 { margin: 0 0 7px; font-size: 26px; font-weight: 1000; letter-spacing: -.05em; }
+    .hello-inner p { margin: 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .email-link {
+      color: var(--red-dark);
+      font-weight: 1000;
+      text-decoration: none;
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 4px;
+      overflow-wrap: anywhere;
+    }
+    .email-link:hover { color: var(--ink); }
+    footer { padding: 24px 0; background: #302927; color: #fcecea; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
+    footer span:last-child { color: #d9bebb; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 34px, 560px); }
+      .nav { min-height: 70px; }
+      .brand { font-size: 17px; }
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: 12px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-links .nav-cta { padding: 10px 13px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 18px; padding-top: 57px; padding-bottom: 43px; }
+      h1 { font-size: clamp(48px, 12vw, 67px); }
+      .hero-copy p { font-size: 15px; }
+      .hero-art { min-height: 310px; }
+      .blob { width: 285px; }
+      .orbit { width: 245px; height: 245px; }
+      .app-tile { width: 185px; min-height: 210px; padding: 19px; }
+      .tile-name { font-size: 23px; }
+      .sun { right: 5px; width: 57px; height: 57px; }
+      .section { padding: 60px 0; }
+      .app-panel { grid-template-columns: 60px 1fr; padding: 20px; gap: 15px; }
+      .app-icon { width: 60px; height: 60px; border-radius: 15px; font-size: 30px; }
+      .app-panel .primary-btn { grid-column: 1 / -1; width: 100%; }
+      .hello-inner { align-items: flex-start; flex-direction: column; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">A little creativity. A lot of care. ♥</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Agorha Creations home">
+        <span class="brand-mark">A</span>
+        <span>Agorha Creations</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#our-app">Our app</a>
+        <a href="#support">Support</a>
+        <a class="nav-cta" href="#our-app">Explore app&nbsp; ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="mini-label">Hello, welcome!</div>
+          <h1>Little ideas.<br><span class="accent">Lovely</span> experiences.</h1>
+          <p>We are Agorha Creations. We make simple, thoughtful apps for everyday moments. Thanks for stopping by — we're glad you're here!</p>
+          <a class="primary-btn" href="#our-app">Come take a look <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob"></div>
+          <div class="orbit"></div>
+          <div class="sun"></div>
+          <div class="app-tile">
+            <div class="tile-top"><div class="tile-logo">A</div><div class="spark">✳</div></div>
+            <div>
+              <div class="tile-name">Made<br>with care.</div>
+              <div class="tile-caption">A little something useful, just for you.</div>
+              <div class="dots"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="our-app">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Made for everyday</div>
+          <h2>Meet our latest app</h2>
+        </div>
+        <div class="app-panel">
+          <div class="app-icon" aria-hidden="true">A</div>
+          <div class="app-info">
+            <h3>Our newest creation</h3>
+            <p>Discover our app and find out what we've made for you.</p>
+          </div>
+          <a class="primary-btn" id="app-link" href="#" target="_blank" rel="noopener noreferrer">View on Google Play&nbsp; ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hello-band" id="support">
+      <div class="wrap hello-inner">
+        <div>
+          <h2>Need a little help?</h2>
+          <p>We're always happy to hear from you. Get in touch and we'll do our best to help.</p>
+        </div>
+        <a class="email-link" id="support-link" href="#">Add your support email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Agorha Creations. All rights reserved.</span>
+      <span>Made with care ♥</span>
+    </div>
+  </footer>
+
+  <script>
+    // Only edit these two values.
+    const APP_LINK = "https://play.google.com/store/apps/details?id=com.quoridor.game&pcampaignid=web_share";
+    const SUPPORT_EMAIL = "agrohacreations1@gmail.com";
+
+    const appLink = document.getElementById("app-link");
+    const supportLink = document.getElementById("support-link");
+
+    if (APP_LINK !== "PASTE_YOUR_APP_LINK_HERE" && APP_LINK.trim()) {
+      appLink.href = APP_LINK.trim();
+    } else {
+      appLink.addEventListener("click", function (event) {
+        event.preventDefault();
+        alert("Please add your app link in the APP_LINK setting at the bottom of this HTML file.");
+      });
+    }
+
+    if (SUPPORT_EMAIL !== "YOUR_SUPPORT_EMAIL_HERE" && SUPPORT_EMAIL.trim()) {
+      supportLink.href = "mailto:" + SUPPORT_EMAIL.trim();
+      supportLink.textContent = SUPPORT_EMAIL.trim();
+    } else {
+      supportLink.href = "mailto:";
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
